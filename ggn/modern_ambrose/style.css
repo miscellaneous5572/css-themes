@@ -1,0 +1,534 @@
+@import url("https://thedieslrae.github.io/blue_ambrose/style.css");
+
+/*
+ * Modern Ambrose
+ *
+ * External CSS replaces the selected GGn theme. This file imports Blue Ambrose
+ * as the baseline, then overrides it in normal cascade order.
+ */
+
+:root {
+	--ma-content-max: 1320px;
+	--ma-content-width: min(96vw, var(--ma-content-max));
+	--ma-sidebar-width: 232px;
+	--ma-gap: 18px;
+	--ma-radius: 7px;
+
+	--ma-bg: #101418;
+	--ma-bg-top: #14202a;
+	--ma-surface: #1a242d;
+	--ma-surface-alt: #141b22;
+	--ma-surface-head: #2a3b47;
+	--ma-border: #354956;
+	--ma-border-soft: #263640;
+	--ma-text: #e7eef4;
+	--ma-muted: #afbdc8;
+	--ma-link: #7fd8da;
+	--ma-link-hover: #c2f0ea;
+	--ma-good: #a7d86b;
+	--ma-warn: #f2bd68;
+	--ma-bad: #ff7272;
+
+	--ma-font: Inter, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	--ma-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	min-width: 0;
+	background: var(--ma-bg);
+	color: var(--ma-text);
+	font-family: var(--ma-font);
+	font-size: 13px;
+	line-height: 1.45;
+	text-rendering: optimizeLegibility;
+	-webkit-font-smoothing: antialiased;
+}
+
+body {
+	background:
+		linear-gradient(180deg, var(--ma-bg-top) 0, var(--ma-bg) 360px) fixed;
+}
+
+a {
+	color: var(--ma-link);
+	text-decoration: none;
+	border-bottom: 0;
+	transition: color 120ms ease, background-color 120ms ease, border-color 120ms ease;
+}
+
+a:hover,
+a:active {
+	top: 0;
+	left: 0;
+	color: var(--ma-link-hover);
+	text-decoration: underline;
+	border-bottom-color: transparent;
+}
+
+pre,
+code,
+textarea {
+	font-family: var(--ma-mono);
+}
+
+h2 {
+	height: auto;
+	min-height: 0;
+	margin: 0 0 12px;
+	padding: 0 0 9px;
+	color: var(--ma-text);
+	border-bottom: 1px solid var(--ma-border);
+	font-size: 1.45rem;
+	line-height: 1.25;
+	letter-spacing: 0;
+}
+
+h3 {
+	color: var(--ma-text);
+	font-size: 1.12rem;
+	line-height: 1.25;
+}
+
+strong.newnoti,
+.r10,
+.r20,
+.r50,
+.r99,
+tbody .r10,
+tbody .r20,
+tbody .r50,
+tbody .r99 {
+	color: var(--ma-good);
+}
+
+.r00,
+.r01,
+.r02,
+.r03 {
+	color: var(--ma-bad);
+}
+
+.r04,
+.r05,
+.r06,
+.r07,
+.r08,
+.r09 {
+	color: var(--ma-warn);
+}
+
+#content,
+.thin,
+#index #content,
+#index .thin,
+#header #searchbars ul {
+	width: var(--ma-content-width);
+	max-width: var(--ma-content-max);
+	margin-left: auto;
+	margin-right: auto;
+}
+
+#content {
+	overflow-x: auto;
+	padding-bottom: 18px;
+}
+
+#header #alerts,
+#announcement {
+	width: calc(var(--ma-content-width) - 16px);
+	max-width: calc(var(--ma-content-max) - 16px);
+}
+
+.global_buffs {
+	margin-left: calc(var(--ma-content-width) / -2);
+	font-family: var(--ma-font);
+}
+
+.clan_trophy {
+	margin-right: calc(var(--ma-content-width) / -2);
+}
+
+#menu,
+#userinfo {
+	width: var(--ma-content-width);
+	max-width: var(--ma-content-max);
+}
+
+#menu ul {
+	display: flex;
+	justify-content: center;
+	gap: 2px;
+	height: auto;
+	min-height: 48px;
+	padding: 0 10px;
+	background: rgba(24, 34, 43, 0.94);
+	border: 1px solid rgba(127, 216, 218, 0.18);
+	border-radius: var(--ma-radius);
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+}
+
+#menu ul li {
+	display: block;
+}
+
+#menu ul li a,
+#menu ul .last a,
+#menu ul li a:hover,
+#menu ul .last a:hover {
+	width: auto;
+	min-width: 82px;
+	height: 46px;
+	line-height: 46px;
+	padding: 0 12px;
+	background: transparent;
+	border: 0;
+	color: var(--ma-text);
+	font-family: var(--ma-font);
+	font-size: 13px;
+	font-weight: 700;
+}
+
+#menu ul li.active a,
+#menu ul li a:hover {
+	background: rgba(127, 216, 218, 0.12);
+	color: var(--ma-link-hover);
+	text-decoration: none;
+}
+
+#userinfo {
+	height: auto;
+	min-height: 86px;
+	padding: 12px 18px;
+	background: rgba(24, 34, 43, 0.94);
+	border: 1px solid rgba(127, 216, 218, 0.18);
+	border-radius: var(--ma-radius);
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+}
+
+#userinfo,
+#userinfo a,
+#userinfo .brackets a,
+#userinfo #userinfo_username .username,
+#userinfo #userinfo_minor li a:link,
+#userinfo #userinfo_minor li a:visited,
+#stats_seeding,
+#stats_leeching,
+#stats_gold,
+#stats_ratio,
+#stats_share_score,
+#stats_hnr,
+#stats_irc,
+#connectable {
+	font-family: var(--ma-font);
+}
+
+#userinfo #userinfo_stats {
+	width: 330px;
+	margin: 4px 24px 0 0;
+}
+
+#userinfo #userinfo_minor {
+	width: calc(100% - 600px);
+	min-width: 390px;
+	margin-top: 0;
+}
+
+#userinfo #userinfo_username {
+	width: 230px;
+	margin-top: 0;
+}
+
+#header #searchbars ul {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 6px;
+	padding-top: 8px;
+}
+
+#header #searchbars input {
+	width: 154px;
+	height: 25px;
+	padding: 3px 10px;
+	text-align: left;
+	background-image: none;
+}
+
+input,
+select,
+textarea,
+button {
+	padding: 4px 7px;
+	background: #111a20;
+	border: 1px solid var(--ma-border);
+	border-radius: 5px;
+	color: var(--ma-text);
+	font-family: var(--ma-font);
+	font-size: 13px;
+	line-height: 1.35;
+}
+
+input:hover,
+input:focus,
+select:hover,
+select:focus,
+textarea:hover,
+textarea:focus,
+button:hover,
+button:focus {
+	border-color: var(--ma-link);
+	outline: none;
+	box-shadow: 0 0 0 2px rgba(127, 216, 218, 0.16);
+}
+
+.sidebar {
+	float: right;
+	width: var(--ma-sidebar-width);
+	height: auto;
+}
+
+.sidebar .box,
+.box {
+	width: 100%;
+	background: var(--ma-surface);
+	border: 1px solid var(--ma-border-soft);
+	border-radius: var(--ma-radius);
+	box-shadow: 0 5px 18px rgba(0, 0, 0, 0.16);
+	color: var(--ma-text);
+	font-family: var(--ma-font);
+	font-size: 13px;
+}
+
+.sidebar .box .head,
+.sidebar .box .head a,
+.main_column .box .head,
+.colhead,
+.colhead_dark {
+	background: var(--ma-surface-head);
+	border-bottom: 1px solid var(--ma-border);
+	color: var(--ma-text);
+	font-family: var(--ma-font);
+	font-size: 13px;
+	letter-spacing: 0;
+}
+
+.sidebar .box .head,
+.sidebar .box .head a {
+	min-height: 30px;
+	line-height: 30px;
+	border-top-left-radius: var(--ma-radius);
+	border-top-right-radius: var(--ma-radius);
+}
+
+.main_column_bg,
+.main_column,
+#main_column_bottom,
+#main_column_top {
+	border-radius: var(--ma-radius);
+}
+
+.main_column_bg,
+.main_column {
+	width: calc(100% - var(--ma-sidebar-width) - var(--ma-gap));
+}
+
+.main_column_bg {
+	background: var(--ma-surface);
+	border: 1px solid var(--ma-border-soft);
+	box-shadow: 0 5px 18px rgba(0, 0, 0, 0.16);
+}
+
+.main_column {
+	background: transparent;
+}
+
+#main_column_bottom,
+#main_column_top {
+	width: 100%;
+	background-image: none;
+	pointer-events: none;
+}
+
+.main_column .box .head {
+	width: auto;
+	height: auto;
+	min-height: 38px;
+	line-height: 38px;
+	margin: 0 0 10px;
+	padding: 0 14px;
+	border-radius: var(--ma-radius) var(--ma-radius) 0 0;
+}
+
+.main_column .box .head strong {
+	margin-left: 0;
+	color: var(--ma-text);
+	font-family: var(--ma-font);
+	font-size: 1rem;
+	line-height: 38px;
+	letter-spacing: 0;
+}
+
+.main_column .box .pad,
+#torrents .main_column .body,
+#changelog .main_column div.body {
+	color: var(--ma-text);
+	font-family: var(--ma-font);
+	font-size: 13px;
+	line-height: 1.55;
+}
+
+#torrents .main_column .body {
+	margin: 0 14px 14px;
+	border: 1px solid var(--ma-border-soft);
+	border-radius: var(--ma-radius);
+	background: rgba(16, 20, 24, 0.35);
+}
+
+table {
+	background: var(--ma-surface);
+	border: 1px solid var(--ma-border-soft);
+	border-collapse: collapse;
+	color: var(--ma-text);
+	font-size: 13px;
+}
+
+td,
+th {
+	border: 1px solid var(--ma-border-soft);
+	padding: 6px 8px;
+}
+
+td.label,
+table.border td.label {
+	background: var(--ma-surface-head);
+	color: var(--ma-text);
+}
+
+table.border td,
+td.body {
+	background: var(--ma-surface);
+}
+
+tr,
+.edition_info {
+	color: var(--ma-text);
+}
+
+tr:hover td,
+#torrents #content .filter_torrents table tr:hover td {
+	background-color: rgba(127, 216, 218, 0.08);
+}
+
+.torrent_table tr.group,
+#torrent_table tr.group,
+.torrent_table tr.group_torrent,
+#torrent_table tr.group_torrent {
+	background: var(--ma-surface);
+}
+
+.torrent_table tr.group:nth-child(even),
+#torrent_table tr.group:nth-child(even),
+.torrent_table tr.group_torrent:nth-child(even),
+#torrent_table tr.group_torrent:nth-child(even) {
+	background: var(--ma-surface-alt);
+}
+
+#torrents #content .filter_torrents {
+	width: 100%;
+	max-width: 1120px;
+}
+
+#torrents #content .filter_torrents table,
+#torrents #content .filter_torrents table tr,
+#torrents #content .filter_torrents table tr td.label {
+	background: var(--ma-surface);
+}
+
+.linkbox {
+	padding: 4px 0 12px;
+}
+
+.linkbox a {
+	display: inline-block;
+	margin: 2px 3px;
+	color: var(--ma-link);
+}
+
+blockquote {
+	width: auto;
+	background: #17232b;
+	border: 1px solid var(--ma-border);
+	border-radius: var(--ma-radius);
+	color: var(--ma-text);
+}
+
+pre {
+	width: auto;
+	background: #101820;
+	border: 1px solid var(--ma-border);
+	border-radius: var(--ma-radius);
+	color: var(--ma-text);
+	overflow-x: auto;
+}
+
+.tooltipster-default {
+	background: var(--ma-surface-head);
+	border-color: var(--ma-border);
+	color: var(--ma-text);
+}
+
+#footer {
+	background: #0e1216;
+	border-top: 1px solid var(--ma-border-soft);
+	color: var(--ma-muted);
+}
+
+#footer_image {
+	display: none;
+}
+
+@media screen and (max-width: 980px) {
+	:root {
+		--ma-content-width: calc(100vw - 20px);
+		--ma-sidebar-width: 100%;
+	}
+
+	#header {
+		height: auto;
+		min-height: 420px;
+	}
+
+	#menu ul {
+		flex-wrap: wrap;
+	}
+
+	#userinfo {
+		position: relative;
+		top: 316px;
+	}
+
+	#userinfo #userinfo_stats,
+	#userinfo #userinfo_minor,
+	#userinfo #userinfo_username {
+		float: none;
+		width: 100%;
+		min-width: 0;
+		margin: 0 0 10px;
+	}
+
+	.sidebar,
+	.main_column_bg,
+	.main_column {
+		float: none;
+		width: 100%;
+	}
+
+	.sidebar {
+		margin-bottom: 16px;
+	}
+}
